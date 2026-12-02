@@ -103,7 +103,9 @@ export class Schedule<T> {
       expires = 4000,
     } = options || {};
     this.defaultExpires = genExpires(expires);
-    this.store = new LURStore<Task<T>>(max)
+    this.store = new LURStore<Task<T>>({
+      max
+    })
   }
 
   add(options: ScheduleTaskOptions) {
