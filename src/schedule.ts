@@ -120,6 +120,10 @@ export class Schedule<T> {
     }
     return newTask;
   }
+  /** remove a task  can be used to force update the cache */
+  remove(key: string) {
+    this.store.delete(key);
+  }
   getTask(key: string) {
     return this.store.get(key);
   }
